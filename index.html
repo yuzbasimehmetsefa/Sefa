@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yarenim'e Özel ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fff5f7;
+            --accent-rose: #e07a5f;
+            --text-dark: #3d405b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-pink);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            /* Reklamlar geldiğinde içeriğin kaymaması için */
+            position: relative;
+        }
+
+        /* Ana konteynerin reklamların üstünde görünmesi için z-index artırıldı */
+        .main-container {
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            z-index: 9999; 
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            /* Mobilde reklamlar tepeden binerse biraz aşağıda kalsın */
+            margin-top: -20px;
+        }
+
+        .title-handwritten {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d63384;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        /* Zarif Kalp Parçacıkları */
+        .floating-heart {
+            position: absolute;
+            color: #ff85a1;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatSlow 8s linear infinite;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Modern Buton Tasarımı */
+        .btn-yes {
+            background: #d63384;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        #btn-no {
+            background: #f8f9fa;
+            color: #adb5bd;
+            padding: 0.7rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+            width: fit-content;
+            margin: 0.5rem auto 0;
+            transition: all 0.2s ease;
+            z-index: 10000; /* Hayır butonu en üstte olmalı */
+        }
+
+        .ring-display {
+            font-size: 5rem;
+            margin: 1rem 0;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            animation: ringFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes ringFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .type-container {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #6c757d;
+            font-style: italic;
+            min-height: 70px;
+            padding: 0 5px;
+        }
+
+        .hidden { display: none !important; }
+
+        .btn-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Reklam alanlarını (varsa) aşağı itmek için gizli bir katman */
+        #ad-guard {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-layer"></div>
+
+    <!-- Soru Ekranı -->
+    <div id="ask-screen" class="main-container">
+        <div class="text-4xl mb-3">🥺</div>
+        <h1 class="title-handwritten">YARENİMMM BEBEĞİM<br>Nolur Beni Affet</h1>
+        <p class="text-xs text-gray-400 mb-6 px-2">Seni üzdüğüm her an için çok pişmanım...</p>
+        
+        <div class="btn-wrapper">
+            <button id="btn-yes" class="btn-yes">AFFETTİM ❤️</button>
+            <button id="btn-no">Hayır 💔</button>
+        </div>
+    </div>
+
+    <!-- Final Ekranı -->
+    <div id="final-screen" class="main-container hidden">
+        <h2 class="title-handwritten">Kurban Olurummm!</h2>
+        <div class="ring-display">💍</div>
+        <div class="type-container" id="final-msg"></div>
+        <div class="mt-6 pt-4 border-t border-gray-100">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-300 font-bold">Seni Çok Seviyorum</p>
+        </div>
+    </div>
+
+    <script>
+        const askScreen = document.getElementById('ask-screen');
+        const finalScreen = document.getElementById('final-screen');
+        const heartsLayer = document.getElementById('hearts-layer');
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+
+        function initHearts() {
+            for(let i=0; i<12; i++) {
+                setTimeout(createHeart, i * 600);
+            }
+            setInterval(createHeart, 2000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '♥';
+            heart.className = 'floating-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            heartsLayer.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+
+        // Kaçan Buton Mantığı (Reklamlardan kaçması için geliştirildi)
+        const moveButton = (e) => {
+            // Butonun ekranın çok kenarına veya reklamların muhtemel olduğu yerlere gitmesini engellemek için güvenli alan
+            const padding = 50;
+            const maxX = window.innerWidth - btnNo.offsetWidth - padding;
+            const maxY = window.innerHeight - btnNo.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            
+            if(e) e.preventDefault();
+        };
+
+        btnNo.addEventListener('mouseover', moveButton);
+        btnNo.addEventListener('touchstart', moveButton);
+
+        btnYes.addEventListener('click', () => {
+            askScreen.classList.add('fade-out');
+            setTimeout(() => {
+                askScreen.classList.add('hidden');
+                finalScreen.classList.remove('hidden');
+                startTyping();
+            }, 300);
+        });
+
+        function startTyping() {
+            const message = "Sen benim dünyadaki en değerli varlığımsın Yaren... Seni kırdığım her saniye için özür dilerim. Bu küçük sürprizle kalbini tekrar kazanmak istedim. Söz veriyorum seni hep mutlu edeceğim. Seni her şeyden çok seviyorum!";
+            const target = document.getElementById('final-msg');
+            let i = 0;
+            function type() {
+                if (i < message.length) {
+                    target.innerHTML += message.charAt(i);
+                    i++;
+                    setTimeout(type, 35);
+                }
+            }
+            type();
+        }
+
+        window.onload = initHearts;
+    </script>
+</body>
+</html>
